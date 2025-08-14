@@ -1,0 +1,442 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+
+@layer base {
+  :root {
+    --color-background: #141414;
+    --color-text: #ffffff;
+  }
+
+  body {
+    @apply bg-[#141414] text-white font-mono text-lg;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(115, 4, 4, 0.5);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(115, 4, 4, 0.8);
+  }
+}
+
+@layer components {
+  .glow {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    transition: text-shadow 0.3s ease;
+  }
+  
+  .glow:hover {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+  }
+  
+  .red-glow {
+    text-shadow: 0 0 15px rgba(115, 4, 4, 0.7);
+  }
+
+  .hover-glow {
+    @apply transition-all duration-300;
+    transform: translateY(0);
+  }
+  
+  .hover-glow:hover {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 20px rgba(115, 4, 4, 0.3);
+    transform: translateY(-2px);
+  }
+
+  .rotatingGradient {
+    background: conic-gradient(from var(--r, 0deg), #730404, #730404, #730404, #730404, #730404);
+    animation: rotate 3s linear infinite;
+  }
+
+  @keyframes rotate {
+    from {
+      --r: 0deg;
+    }
+    to {
+      --r: 360deg;
+    }
+  }
+
+  .label {
+    font-size: 1.125rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* Typewriter animations */
+.typewriter-container {
+  display: inline-block;
+  text-align: center;
+}
+
+.typewriter-1, .typewriter-2, .typewriter-3 {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  width: 100%;
+}
+
+.typewriter-1 {
+  animation: flashIn 0.2s cubic-bezier(0.11, 0, 0.5, 0) forwards;
+}
+
+.typewriter-2 {
+  animation: flashIn 0.2s cubic-bezier(0.11, 0, 0.5, 0) 0.2s forwards;
+}
+
+.typewriter-3 {
+  animation: flashIn 0.2s cubic-bezier(0.11, 0, 0.5, 0) 0.4s forwards;
+  color: #730404;
+}
+
+.typewriter-text {
+  display: inline-block;
+  min-height: 1.5em;
+}
+
+/* New fade-in animation for description text */
+.fade-in-text {
+  opacity: 0;
+  animation: smoothFadeIn 1.2s ease-in-out forwards 0.6s;
+}
+
+@keyframes smoothFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.typewriter-word {
+  opacity: 0;
+  display: inline-block;
+  animation: fadeIn 0.5s ease-in-out forwards;
+  animation-delay: calc(var(--word-index) * 0.1s + 0.6s);
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flashIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(5px);
+    filter: blur(4px);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.02) translateY(-2px);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes wordFlashIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(2px);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Remove cursor */
+.cursor {
+  display: none;
+}
+
+/* Card animations */
+.gradient-border {
+  background: linear-gradient(black, black) padding-box,
+              linear-gradient(to right, #730404, rgba(255, 255, 255, 0.5)) border-box;
+  border: 1px solid transparent;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(0);
+}
+
+.gradient-border:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px -10px rgba(115, 4, 4, 0.5);
+}
+
+/* Timeline styles */
+.timeline {
+  position: relative;
+  padding: 2rem 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, #730404, transparent);
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.7;
+}
+
+.timeline-item {
+  width: 100%;
+  margin-bottom: 6rem;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.timeline-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.timeline-content {
+  position: relative;
+  width: 45%;
+  padding: 2rem;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+}
+
+.timeline-content::before {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #730404;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.timeline-content::after {
+  content: '';
+  position: absolute;
+  width: 50px;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #730404);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.timeline-item:nth-child(odd) .timeline-content {
+  margin-left: auto;
+  text-align: left;
+}
+
+.timeline-item:nth-child(odd) .timeline-content::before {
+  left: -60px;
+}
+
+.timeline-item:nth-child(odd) .timeline-content::after {
+  left: -50px;
+  background: linear-gradient(to left, #730404, transparent);
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+  text-align: right;
+}
+
+.timeline-item:nth-child(even) .timeline-content::before {
+  right: -60px;
+}
+
+.timeline-item:nth-child(even) .timeline-content::after {
+  right: -50px;
+  background: linear-gradient(to right, #730404, transparent);
+}
+
+.timeline-content:hover {
+  transform: scale(1.02);
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(115, 4, 4, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(115, 4, 4, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(115, 4, 4, 0);
+  }
+}
+
+.timeline-content::before {
+  animation: pulse 2s infinite;
+}
+
+/* Section animations */
+section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Spline viewer styles */
+spline-viewer {
+  width: 100%;
+  height: 100%;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+spline-viewer:hover {
+  opacity: 0.7;
+}
+
+/* Hide Spline watermark */
+spline-viewer::part(watermark) {
+  display: none !important;
+}
+
+spline-viewer::after {
+  content: none !important;
+}
+
+spline-viewer div {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  filter: blur(20px) !important;
+  background: transparent !important;
+  color: transparent !important;
+}
+
+/* Add a black overlay to further hide the watermark */
+spline-viewer::before {
+  content: '';
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  width: 150px;
+  height: 50px;
+  background: black;
+  z-index: 999999;
+}
+
+/* Cursor glow effect */
+.cursor-glow {
+  width: 40px;
+  height: 40px;
+  background: rgba(115, 4, 4, 0.6);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+  filter: blur(15px);
+  box-shadow: 
+    0 0 20px rgba(115, 4, 4, 0.8),
+    0 0 40px rgba(115, 4, 4, 0.6),
+    0 0 60px rgba(115, 4, 4, 0.4),
+    0 0 80px rgba(115, 4, 4, 0.2);
+  transition: all 0.1s ease;
+}
+
+/* Add new testimonial card animations */
+.testimonial-card {
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.testimonial-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.testimonial-card:nth-child(1) {
+  transition-delay: 0.2s;
+}
+
+.testimonial-card:nth-child(2) {
+  transition-delay: 0.4s;
+}
+
+.testimonial-card:nth-child(3) {
+  transition-delay: 0.6s;
+}
+
+/* Enhanced gradient border animation for testimonials */
+.testimonial-card .gradient-border {
+  background: linear-gradient(black, black) padding-box,
+              linear-gradient(135deg, #730404, rgba(255, 255, 255, 0.3)) border-box;
+  border: 1px solid transparent;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.testimonial-card .gradient-border:hover {
+  background: linear-gradient(black, black) padding-box,
+              linear-gradient(225deg, #730404, rgba(255, 255, 255, 0.5)) border-box;
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 
+    0 10px 30px -10px rgba(115, 4, 4, 0.5),
+    0 0 20px rgba(115, 4, 4, 0.2);
+}
+
+/* Fix for mobile devices to ensure chatbot is visible */
+@media (max-width: 767px) {
+  #VG_OVERLAY_CONTAINER {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 999999 !important;
+  }
+  
+  /* Ensure chatbot button is visible on iOS */
+  .vg-button-container {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 999999 !important;
+    transform: none !important;
+    position: fixed !important;
+    bottom: 20px !important;
+    right: 20px !important;
+  }
+}
